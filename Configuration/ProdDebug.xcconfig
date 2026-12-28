@@ -1,0 +1,4 @@
+#include "Base.xcconfig"
+MICROFEED_SERVER_ENV = prod
+MICROFEED_CLIENT_BUILD = debug
+MICROFEED_DISPLAY_NAME = microfeed Debug

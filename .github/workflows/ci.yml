@@ -1,0 +1,28 @@
+name: Apple client checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run core tests
+        run: swift test
+      - name: Build the app, share extension and UI tests for Simulator
+        run: |
+          xcodebuild -project Microfeed.xcodeproj -scheme 'Microfeed Dev' \
+            -configuration DevDebug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/SimulatorData" CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Build the unsigned release for iOS
+        run: |
+          xcodebuild -project Microfeed.xcodeproj -scheme Microfeed \
+            -configuration ProdRelease -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/ReleaseData" CODE_SIGNING_ALLOWED=NO build

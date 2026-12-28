@@ -1,0 +1,4 @@
+#include "Base.xcconfig"
+MICROFEED_SERVER_ENV = dev
+MICROFEED_CLIENT_BUILD = release
+MICROFEED_DISPLAY_NAME = microfeed Dev R
